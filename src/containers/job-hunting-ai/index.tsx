@@ -16,7 +16,7 @@ import {
 } from "@data/job-hunting-ai";
 import Button from "@ui/button";
 import clsx from "clsx";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import styles from "./job-hunting-ai.module.css";
 
 const CONTAINER = "tw-mx-auto tw-w-full tw-max-w-[1230px] tw-px-6";
@@ -83,14 +83,17 @@ const Intro = ({ intro, id }: { intro: SectionIntro; id: string }) => (
 );
 
 const CopyButton = ({ text }: { text: string }) => {
-    const [copied, setCopied] = useState(false);
+    const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
+    const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+    const copied = status === "copied";
+    useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
     const copy = async () => {
         try {
             await navigator.clipboard.writeText(text);
-            setCopied(true);
-            setTimeout(() => setCopied(false), 1600);
+            setStatus("copied");
+            if (timer.current) clearTimeout(timer.current); timer.current = setTimeout(() => setStatus("idle"), 1600);
         } catch {
-            setCopied(false);
+            setStatus("failed"); if (timer.current) clearTimeout(timer.current); timer.current = setTimeout(() => setStatus("idle"), 1600);
         }
     };
     return (
@@ -100,6 +103,7 @@ const CopyButton = ({ text }: { text: string }) => {
             onClick={copy}
             className="tw-inline-flex tw-h-8 tw-w-8 tw-shrink-0 tw-items-center tw-justify-center tw-border tw-border-solid tw-border-white/20 tw-bg-transparent tw-text-gray-100 tw-transition hover:tw-border-gold hover:tw-text-gold active:tw-scale-95"
         >
+            <span aria-live="polite" className="tw-sr-only">{status === "copied" ? "Copied" : status === "failed" ? "Copy failed" : ""}</span>
             <svg
                 aria-hidden="true"
                 width="16"
