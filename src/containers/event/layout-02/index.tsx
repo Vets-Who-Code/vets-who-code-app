@@ -66,6 +66,7 @@ const EventArea = ({ data: { section_title, motto, events }, space, bg, titleSiz
                                     path={event.path}
                                     thumbnail={event.thumbnail}
                                     start_date={event.start_date}
+                                    start_time={event.start_time}
                                     location={event.location}
                                     className="tw-mb-7.5"
                                 />

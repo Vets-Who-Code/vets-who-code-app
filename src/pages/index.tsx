@@ -170,7 +170,13 @@ Home.Layout = Layout;
 
 export const getStaticProps: GetStaticProps = () => {
     const page = getPageData("home", "index");
-    const events = getUpcomingEvents(["title", "thumbnail", "start_date", "location"]).slice(0, 6);
+    const events = getUpcomingEvents([
+        "title",
+        "thumbnail",
+        "start_date",
+        "start_time",
+        "location",
+    ]).slice(0, 6);
     const allMedia = getAllMediaPosts<IMedia>(
         ["slug", "title", "mediaType", "url", "publication", "date", "image", "description"],
         "media"

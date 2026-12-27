@@ -40,6 +40,7 @@ describe("image alt fallbacks", () => {
             title: "#VetsWhoCode Drill: Anthony Bartolo",
             path: "/events/drill",
             start_date: "2026-10-01",
+            start_time: "19:00",
             location: LOCATION,
         };
 
