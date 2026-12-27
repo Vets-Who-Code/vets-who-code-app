@@ -214,12 +214,12 @@ const GamePage = () => {
 
     return (
         <>
-            <SEO title="Who's Branch Is It Anyway?" />
+            <SEO title="Whose Branch Is It Anyway?" />
             {showEmojiRain && <EmojiRain />}
             <div className="tw-container tw-mx-auto tw-min-h-screen tw-max-w-3xl tw-bg-white tw-p-4 tw-text-secondary">
                 <header className="tw-my-8 tw-text-center">
                     <h1 className="tw-text-5xl tw-font-bold tw-text-secondary">
-                        Who&#39;s Branch Is It Anyway?
+                        Whose Branch Is It Anyway?
                     </h1>
                 </header>
 
