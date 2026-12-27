@@ -71,12 +71,12 @@ const Footer01 = ({ mode }: TProps) => {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="tw-shrink-0"
-                        aria-label="Vets Who Code Candid/Guidestar Transparency Seal"
+                        aria-label="Vets Who Code on Candid: Platinum Transparency 2026"
                     >
                         <img
-                            src="https://widgets.candid.org/TransparencySeal/9981881/svg"
-                            alt="Candid/Guidestar Transparency Seal"
-                            title="Candid/Guidestar Transparency Seal"
+                            src="/images/others/candid-platinum-2026-seal.svg"
+                            alt="Candid Platinum Transparency 2026 seal"
+                            title="Candid Platinum Transparency 2026 seal"
                             width={80}
                             height={80}
                         />
