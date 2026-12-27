@@ -25,6 +25,7 @@ const OriginalItems = ({ events, pagiData }: TProps) => {
                         path={event.path}
                         thumbnail={event.thumbnail}
                         start_date={event.start_date}
+                        start_time={event.start_time}
                         location={event.location}
                         initial="offscreen"
                         whileInView="onscreen"

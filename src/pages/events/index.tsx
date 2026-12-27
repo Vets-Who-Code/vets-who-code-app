@@ -44,7 +44,14 @@ const Events: PageProps = ({
 Events.Layout = Layout01;
 
 export const getStaticProps: GetStaticProps = () => {
-    const events = getallEvents(["slug", "title", "thumbnail", "start_date", "location"]);
+    const events = getallEvents([
+        "slug",
+        "title",
+        "thumbnail",
+        "start_date",
+        "start_time",
+        "location",
+    ]);
 
     const { count } = getEventMeta();
     return {

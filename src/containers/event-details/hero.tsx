@@ -1,35 +1,47 @@
 import CountdownTimer from "@components/ui/countdown-timer/layout-01";
-import { formatDate } from "@utils/date";
+import { SectionEyebrow, SharpHeadline } from "@components/ui/design-system";
+import { formatDate, isDatePast } from "@utils/date";
 import { IEvent } from "@utils/types";
 
 type TProps = Pick<IEvent, "thumbnail" | "title" | "start_date" | "start_time">;
 
 function HeroSection({ thumbnail, title, start_date, start_time }: TProps) {
+    const startsAt = `${start_date} ${start_time}`;
+
     return (
-        <div className="tw-relative tw-max-h-[760px] tw-bg-heading tw-py-[100px] md:tw-pb-[184px] md:tw-pt-[232px]">
-            <div className="tw-absolute tw-inset-0 after:tw-absolute after:tw-inset-0 after:tw-bg-black/40 after:tw-content-['']">
+        <div className="tw-bg-navy tw-py-15 md:tw-py-20 lg:tw-py-[100px]">
+            <div className="tw-container tw-grid tw-items-center tw-gap-10 md:tw-grid-cols-2">
+                <div>
+                    <SectionEyebrow
+                        label={formatDate(start_date, "MMMM yyyy")}
+                        tone="dark"
+                        size="md"
+                        className="tw-mb-5"
+                    />
+                    <SharpHeadline as="h1" tone="white">
+                        {title}
+                    </SharpHeadline>
+                    {isDatePast(startsAt) ? (
+                        <p className="tw-mb-0 tw-mt-7.5 tw-text-2xl tw-font-bold tw-text-white">
+                            Held {formatDate(start_date, "MMMM d, yyyy")}
+                        </p>
+                    ) : (
+                        <CountdownTimer
+                            align="left"
+                            className="tw-mt-7.5 tw-max-w-[470px] md:tw-grid-cols-2 lg:tw-grid-cols-4"
+                            targetDate={startsAt}
+                        />
+                    )}
+                </div>
                 {thumbnail?.src && (
                     <img
-                        className="tw-h-full tw-w-full tw-object-cover"
+                        className="tw-h-auto tw-w-full"
                         src={thumbnail.src}
-                        alt=""
+                        alt={thumbnail.alt || title}
                         width="1920"
+                        height="1280"
                     />
                 )}
-            </div>
-
-            <div className="tw-container tw-relative tw-z-1 tw-text-center tw-text-white">
-                <p className="tw-mb-7 tw-font-bold tw-uppercase tw-tracking-[4px]">
-                    {formatDate(start_date, "MMMM yy")}{" "}
-                </p>
-
-                <h1 className="tw-mb-0 tw-text-[40px] tw-leading-[1.15] tw-text-white md:tw-text-5xl lg:tw-text-[56px]">
-                    {title}
-                </h1>
-                <CountdownTimer
-                    className="tw-mt-[54px] tw-max-w-[470px]"
-                    targetDate={`${start_date} ${start_time}`}
-                />
             </div>
         </div>
     );

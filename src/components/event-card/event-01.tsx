@@ -1,16 +1,20 @@
 import Anchor from "@ui/anchor";
 import Button from "@ui/button";
-import { formatDate } from "@utils/date";
+import { formatDate, isDatePast } from "@utils/date";
 import { IEvent } from "@utils/types";
 import clsx from "clsx";
 import { forwardRef } from "react";
 
-interface TProps extends Pick<IEvent, "thumbnail" | "title" | "path" | "start_date" | "location"> {
+interface TProps
+    extends Pick<
+        IEvent,
+        "thumbnail" | "title" | "path" | "start_date" | "start_time" | "location"
+    > {
     className?: string;
 }
 
 const Event01 = forwardRef<HTMLDivElement, TProps>(
-    ({ thumbnail, title, path, start_date, location, className }, ref) => {
+    ({ thumbnail, title, path, start_date, start_time, location, className }, ref) => {
         return (
             <div
                 className={clsx("event card-upgraded tw-group tw-relative tw-h-full", className)}
@@ -34,7 +38,9 @@ const Event01 = forwardRef<HTMLDivElement, TProps>(
                     )}
                     <div className="tw-invisible tw-absolute tw-inset-0 tw-flex tw-items-center tw-justify-center tw-bg-secondary/60 tw-opacity-0 tw-transition-opacity tw-duration-300 group-hover:tw-visible group-hover:tw-opacity-100">
                         <Button color="light" hover={false} className="tw-text-primary" path={path}>
-                            Get ticket
+                            {isDatePast(`${start_date} ${start_time}`)
+                                ? "View event"
+                                : "Get ticket"}
                         </Button>
                     </div>
                 </div>
