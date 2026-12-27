@@ -16,6 +16,7 @@ module.exports = {
                 "pulse-soft": "pulse-soft 3s cubic-bezier(0.4, 0, 0.6, 1) infinite",
                 "slide-up": "slide-up 0.5s ease-out",
                 "fade-in": "fade-in 0.6s ease-out",
+                "arrow-rise": "arrow-rise 0.8s infinite",
             },
             keyframes: {
                 wiggle: {
@@ -71,6 +72,19 @@ module.exports = {
                 "fade-in": {
                     "0%": { opacity: "0" },
                     "100%": { opacity: "1" },
+                },
+                // Leaves through the top of its box and comes back in from the bottom.
+                "arrow-rise": {
+                    "0%": {
+                        transform: "translate(-50%, -50%)",
+                        animationTimingFunction: "ease-in",
+                    },
+                    "50%": { transform: "translate(-50%, -5rem)" },
+                    "50.01%": {
+                        transform: "translate(-50%, 5rem)",
+                        animationTimingFunction: "ease-out",
+                    },
+                    "100%": { transform: "translate(-50%, -50%)" },
                 },
             },
             colors: {
