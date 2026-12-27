@@ -82,7 +82,7 @@ const NiceSelect = ({ className, options, setValue, prefix, defaultValue }: TPro
             <ul
                 ref={listRef}
                 className={clsx(
-                    "tw-absolute tw-left-0 tw-top-full tw-z-50 tw-w-full tw-min-w-full tw-rounded-md tw-bg-light-50 tw-py-[5px] tw-font-medium tw-shadow-4md tw-shadow-black/20",
+                    "tw-absolute tw-left-0 tw-top-full tw-z-50 tw-w-full tw-min-w-full tw-rounded-md tw-bg-white tw-py-[5px] tw-font-medium tw-shadow-4md tw-shadow-black/20",
                     !open && "tw-hidden",
                     open && "tw-block"
                 )}
